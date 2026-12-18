@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Github,
   ExternalLink,
+  Zap,
   Plane,
   Globe2,
   ScanLine,
@@ -32,6 +33,8 @@ type Project = {
   githubFrontend?: string;
   githubBackend?: string;
   demo?: string;
+  website?: string;
+  mobileImage?: string;
 };
 
 const featuredProjects: Project[] = [
@@ -117,6 +120,18 @@ const featuredProjects: Project[] = [
     image: "/projects/jewelry-pricing.png",
     github: "https://github.com/BeyzaAkgun/renart-case-study",
     // Add a live link only after verifying the deployed version.
+  },
+  {
+    title: "ENS Elektrik",
+    category: "CLIENT PROJECT",
+    description:
+      "I designed, built, and launched a responsive website for an electrical and locksmith business in Istanbul. Customers can explore six service categories, browse photos of past work, and request a quote by sending a photo via WhatsApp.",
+    technologies: ["HTML", "CSS", "JavaScript", "cPanel"],
+    icon: Zap,
+    color: "yellow",
+    image: "/projects/ens-desktop.webp",
+    mobileImage: "/projects/ens-mobile.webp",
+    website: "https://enyakinelektrikcilingirservisi.com/",
   },
 ];
 
@@ -228,6 +243,11 @@ function ProjectLinks({ project }: { project: Project }) {
       url: project.githubBackend,
       icon: Github,
     },
+    project.website && {
+      label: "Visit Website",
+      url: project.website,
+      icon: ExternalLink,
+    },
     project.demo && {
       label: "Live Demo",
       url: project.demo,
@@ -261,6 +281,23 @@ function ProjectImage({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
   const Icon = project.icon;
 
+  if (project.image && project.mobileImage && !failed) {
+    return (
+      <div className="neo-project-media neo-device-stage">
+        <div className="neo-devices">
+          <div className="neo-laptop">
+            <img src={project.image} alt={`${project.title} desktop homepage`}
+              loading="lazy" onError={() => setFailed(true)} />
+          </div>
+          <div className="neo-phone">
+            <img src={project.mobileImage} alt={`${project.title} mobile homepage`}
+              loading="lazy" onError={() => setFailed(true)} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`neo-project-media neo-project-${project.color}`}>
       {project.image && !failed ? (
@@ -290,7 +327,7 @@ function FeaturedCard({
 }) {
   return (
     <motion.article
-      className={`neo-featured-card ${index === 0 ? "neo-featured-main" : ""}`}
+      className={`neo-featured-card ${index === 0 || project.mobileImage ? "neo-featured-main" : ""}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
